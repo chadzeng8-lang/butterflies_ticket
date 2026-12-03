@@ -5,6 +5,8 @@ import { ScriptSubnav } from "@/components/ScriptSubnav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CHARACTERS } from "@/lib/characters";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "人物小传",
   description: "学生版《蝶》主要角色人物小传",
@@ -37,8 +39,8 @@ export default function CharactersPage() {
                 width={420}
                 height={560}
                 sizes="(max-width: 720px) 44vw, 180px"
+                quality={70}
                 loading="lazy"
-                unoptimized
               />
             </div>
             <h2>{character.name}</h2>

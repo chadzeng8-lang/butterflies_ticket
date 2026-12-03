@@ -9,6 +9,8 @@ import { getCharacterDetails } from "@/lib/character-details";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   return CHARACTERS.map((c) => ({ slug: c.slug }));
 }
@@ -55,8 +57,8 @@ export default async function CharacterDetailPage({ params }: Props) {
             width={420}
             height={560}
             sizes="(max-width: 720px) 70vw, 280px"
-            priority
-            unoptimized
+            quality={72}
+            loading="lazy"
           />
         </div>
         <p className="eyebrow">Character</p>

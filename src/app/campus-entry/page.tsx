@@ -12,7 +12,7 @@ import { createSupabaseServerClient, getSupabaseUser } from "@/lib/supabase/serv
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "入校指南",
+  title: "入校预约指南v2",
   description: "香港中文大学（深圳）入校预约查询与到场路线 · 管理员内部参考",
 };
 

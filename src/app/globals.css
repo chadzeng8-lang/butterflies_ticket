@@ -1,36 +1,13 @@
-/* 默认只声明简体；繁体在 html[data-locale="hk"] 时才切换族名，浏览器按需下载 */
+/* 站点字符子集 WOFF2（scripts/subset-cjk-fonts.mjs）；繁体 @font-face 见 fonts-traditional.css（仅 hk 注入） */
 @font-face {
   font-family: "TicketSimplified";
-  src: url("/fonts/simplified.ttf") format("truetype");
+  src:
+    url("/fonts/simplified.woff2") format("woff2"),
+    url("/fonts/simplified.ttf") format("truetype");
   font-display: swap;
   font-weight: 100 900;
-  unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+20000-2FA1F;
-}
-
-@font-face {
-  font-family: "TicketSong";
-  src: url("/fonts/sanji-zhunrou-song.ttf") format("truetype");
-  font-display: swap;
-  font-weight: 100 900;
-  unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+20000-2FA1F;
-}
-
-@font-face {
-  font-family: "TicketTraditional";
-  src: url("/fonts/noto-serif-tc-regular.otf") format("opentype");
-  font-style: normal;
-  font-weight: 100 500;
-  font-display: swap;
-  unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+20000-2FA1F;
-}
-
-@font-face {
-  font-family: "TicketTraditional";
-  src: url("/fonts/noto-serif-tc-bold.otf") format("opentype");
-  font-style: normal;
-  font-weight: 600 900;
-  font-display: swap;
-  unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+20000-2FA1F;
+  unicode-range: U+0000-00FF, U+2000-206F, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF, U+20000-2FA1F;
 }
 
 /* Netlify 角标会挡住场次 CTA，生产页隐藏 */
@@ -75,7 +52,7 @@ a[href*="netlify.com"][style*="position: fixed"] {
   --success-soft: rgba(159, 214, 194, 0.12);
   --radius: 2px;
   --radius-sm: 2px;
-  /* 简体标题与正文均用 public/fonts/simplified.ttf */
+  /* 简体标题与正文均用 public/fonts/simplified.woff2（站点字符子集） */
   --font-cjk: "TicketSimplified";
   --font-display: "TicketSimplified", "Avenir Next Condensed", "Bahnschrift",
     "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -650,6 +627,11 @@ video {
   transition: color 0.25s var(--ease);
   position: relative;
   padding-bottom: 0.15rem;
+}
+
+.nav a.nav-primary {
+  color: rgba(244, 243, 239, 0.92);
+  font-weight: 600;
 }
 
 .nav a:hover {
@@ -1693,12 +1675,20 @@ textarea {
 }
 
 .site-footer-contact {
+  --footer-qr-size: 6.75rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.5rem 2.5rem;
   margin-top: 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
+}
+
+@media (min-width: 720px) {
+  .site-footer-contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-items: start;
+  }
 }
 
 .site-footer-block .eyebrow {
@@ -1706,29 +1696,29 @@ textarea {
 }
 
 .site-footer-qrs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.85rem 1rem;
-  width: min(100%, 26rem);
   align-items: start;
 }
 
 .site-footer-qr {
   margin: 0;
+  width: var(--footer-qr-size);
   display: grid;
   gap: 0.45rem;
   justify-items: center;
-  min-width: 0;
+  flex: 0 0 var(--footer-qr-size);
 }
 
 .site-footer-qr-frame {
   display: block;
-  width: 100%;
-  aspect-ratio: 1;
+  width: var(--footer-qr-size);
+  height: var(--footer-qr-size);
   padding: 0;
   margin: 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
   overflow: hidden;
   background: #fff;
   line-height: 0;
@@ -1808,12 +1798,20 @@ textarea {
   background: #fff;
 }
 
+.site-footer-collab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
 .site-footer-email {
   color: var(--ink);
   font-size: 1rem;
   letter-spacing: 0.01em;
   border-bottom: 1px solid var(--line-strong);
   width: fit-content;
+  align-self: center;
 }
 
 .site-footer-email:hover {
@@ -2389,6 +2387,42 @@ textarea {
   line-height: 1.7;
 }
 
+.timeline-item-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.1rem;
+  min-width: 0;
+}
+
+.timeline-item-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.timeline-photo-btn {
+  flex-shrink: 0;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid rgba(224, 185, 77, 0.45);
+  background: rgba(224, 185, 77, 0.1);
+  color: var(--gold-bright, #e0b94d);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.timeline-photo-btn:hover {
+  background: rgba(224, 185, 77, 0.2);
+  border-color: rgba(224, 185, 77, 0.7);
+  color: #f3df9a;
+}
+
 .stage-gallery {
   display: grid;
   gap: 0.75rem;
@@ -2961,6 +2995,14 @@ textarea {
 .personality-result-label {
   margin: 0;
   color: var(--muted);
+}
+
+.personality-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.75rem;
+  align-items: center;
+  margin-top: 0.35rem;
 }
 
 .personality-result > h2 {
@@ -3758,10 +3800,23 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   line-height: 1.65;
 }
 
+.cast-page .hero {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.cast-page .credits-section {
+  padding: 1.75rem 0;
+}
+
+.cast-page .hero + .credits-section {
+  padding-top: 1.1rem;
+}
+
 .cast-voice-grid {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 140px));
+  justify-content: start;
 }
 
 .cast-voice-card {
@@ -3771,6 +3826,7 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   overflow: hidden;
   display: grid;
   gap: 0;
+  max-width: 140px;
 }
 
 .cast-voice-photo {
@@ -3783,30 +3839,32 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   background: #000;
   overflow: hidden;
   cursor: zoom-in;
+  line-height: 0;
 }
 
 .cast-voice-photo img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 40%;
 }
 
 .cast-voice-copy {
-  padding: 1.05rem 1.1rem 1.15rem;
+  padding: 0.75rem 0.8rem 0.9rem;
 }
 
 .cast-role {
   margin: 0;
   color: var(--gold-bright, var(--muted));
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   letter-spacing: 0.04em;
 }
 
 .cast-name {
-  margin: 0.35rem 0 0.55rem;
-  font-size: 1.15rem;
+  margin: 0.25rem 0 0;
+  font-size: 1.02rem;
 }
 
 .cast-voice {
@@ -3872,14 +3930,115 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   padding: 1.25rem 1.1rem 1.5rem;
 }
 
-.lyrics-body p {
+.lyrics-body p,
+.lyrics-row {
   margin: 0;
   line-height: 1.75;
-  white-space: pre-wrap;
 }
 
-.lyrics-body p + p {
+.lyrics-body p + p,
+.lyrics-row + .lyrics-row,
+.lyrics-ensemble-block + .lyrics-row,
+.lyrics-row + .lyrics-ensemble-block,
+.lyrics-ensemble-block + .lyrics-ensemble-block {
   margin-top: 0.35rem;
+}
+
+.lyrics-row {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 9.5rem) minmax(0, 1fr);
+  gap: 0.65rem 1rem;
+  align-items: baseline;
+}
+
+/* 够宽两栏平分；不够则按内容最窄宽度，整块一起横滚 */
+.lyrics-ensemble-block {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.lyrics-ensemble-block.is-scrollable {
+  padding-bottom: 0.55rem;
+  scrollbar-width: auto;
+  scrollbar-color: var(--gold) var(--bg-soft);
+}
+
+.lyrics-ensemble-block.is-scrollable::-webkit-scrollbar {
+  height: 10px;
+}
+
+.lyrics-ensemble-block.is-scrollable::-webkit-scrollbar-track {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+
+.lyrics-ensemble-block.is-scrollable::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border: 2px solid var(--bg-soft);
+}
+
+.lyrics-ensemble-block.is-scrollable::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-bright);
+}
+
+.lyrics-ensemble-block:not(.is-scrollable)::-webkit-scrollbar {
+  display: none;
+}
+
+.lyrics-ensemble-track {
+  display: grid;
+  grid-template-columns: repeat(var(--lyrics-cols, 2), minmax(max-content, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 0.35rem;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  align-items: baseline;
+}
+
+.lyrics-ensemble-col {
+  display: grid;
+  grid-template-columns: 5.5rem max-content;
+  column-gap: 0.65rem;
+  align-items: baseline;
+  min-width: max-content;
+}
+
+.lyrics-ensemble-text {
+  white-space: nowrap !important;
+  line-height: 1.75;
+}
+
+.lyrics-speaker {
+  color: var(--gold-bright, var(--muted));
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.lyrics-text {
+  white-space: pre-wrap;
+  line-height: 1.75;
+}
+
+@media (max-width: 720px) {
+  .lyrics-ensemble-track {
+    column-gap: 0.85rem;
+  }
+
+  .lyrics-ensemble-col {
+    grid-template-columns: 4.5rem max-content;
+    column-gap: 0.45rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .lyrics-row {
+    grid-template-columns: minmax(4.5rem, 7.5rem) minmax(0, 1fr);
+    gap: 0.45rem 0.75rem;
+  }
 }
 
 .explore-section {
@@ -4356,6 +4515,12 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   width: 100%;
   height: auto;
   vertical-align: top;
+}
+
+.stage-photo-more {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 0.5rem;
 }
 
 .stage-photo-dialog {

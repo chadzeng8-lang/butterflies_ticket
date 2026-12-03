@@ -25,7 +25,13 @@ export default async function OrderPage({
 }) {
   const { code } = await params;
   const sp = await searchParams;
-  const supabaseRecord = await getSupabaseOrderWithShow(decodeURIComponent(code));
+  let orderCode = code;
+  try {
+    orderCode = decodeURIComponent(code);
+  } catch {
+    /* keep raw code */
+  }
+  const supabaseRecord = await getSupabaseOrderWithShow(orderCode);
   if (!supabaseRecord) notFound();
   const { order, attendees } = supabaseRecord;
   const canEditAttendees =

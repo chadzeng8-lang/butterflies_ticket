@@ -13,9 +13,9 @@ export type StageAlbum = {
 export const STAGE_ALBUMS: StageAlbum[] = [
   {
     id: "bay-area",
-    title: "深港澳青年文化交流周",
+    title: "《湾区长歌·时光织梦》大湾区高校音乐剧展演",
     date: "2026.07.12",
-    venue: "《湾区长歌·时光织梦》大湾区高校音乐剧展演",
+    venue: "演出《蝶》选段及《千分之一》《飞鸟和鱼》",
     href: "/rehearsal/bay-area",
     thumb: "/images/stage/bay-area/cover.jpg",
     dir: "/images/stage/bay-area",
@@ -23,9 +23,9 @@ export const STAGE_ALBUMS: StageAlbum[] = [
   },
   {
     id: "yingxing",
-    title: "港中大荧星晚会",
+    title: "香港中文大学2026暑期学校荧星晚会",
     date: "2026.08.03",
-    venue: "香港中文大学2026暑期学校荧星晚会",
+    venue: "表演音乐剧《6个说谎的大学生》歌曲选段《千分之一》",
     href: "/rehearsal/yingxing",
     thumb: "/images/stage/yingxing/cover.jpg",
     dir: "/images/stage/yingxing",
@@ -33,9 +33,10 @@ export const STAGE_ALBUMS: StageAlbum[] = [
   },
   {
     id: "cuhksz-midautumn",
-    title: "港中深中秋晚会",
+    title: "香港中文大学（深圳）中秋晚会",
     date: "2026.09.23",
-    venue: "香港中文大学（深圳）中秋晚会",
+    venue:
+      "和港中深 Encore 音乐剧社演唱改编版《We don't talk about Final(Bruno)》，选自《魔法满屋》",
     href: "/rehearsal/cuhksz-midautumn",
     thumb: "/images/stage/cuhksz-midautumn/cover.jpg",
     dir: "/images/stage/cuhksz-midautumn",
@@ -43,9 +44,9 @@ export const STAGE_ALBUMS: StageAlbum[] = [
   },
   {
     id: "cuhk-mnight",
-    title: "港中大 Mnight 中秋晚会",
+    title: "香港中文大学2026 Mnight中秋晚会",
     date: "2026.09.23",
-    venue: "香港中文大学2026 Mnight中秋晚会",
+    venue: "演唱《知己》，选自《风声》",
     href: "/rehearsal/cuhk-mnight",
     thumb: "/images/stage/cuhk-mnight/cover.jpg",
     dir: "/images/stage/cuhk-mnight",
@@ -53,7 +54,7 @@ export const STAGE_ALBUMS: StageAlbum[] = [
   },
   {
     id: "antuoshan",
-    title: "安托山",
+    title: "安托山公共文化中心精简版",
     date: "2026.10.17",
     venue: "深圳安托山公共文化中心 · 向日葵厅",
     href: "/rehearsal/antuoshan",
@@ -63,7 +64,7 @@ export const STAGE_ALBUMS: StageAlbum[] = [
   },
   {
     id: "cuhksz",
-    title: "港中深",
+    title: "香港中文大学（深圳）沉浸式版",
     date: "2026.11.21–22",
     venue: "香港中文大学（深圳）时光胶囊黑匣子",
     href: "/rehearsal/cuhksz",

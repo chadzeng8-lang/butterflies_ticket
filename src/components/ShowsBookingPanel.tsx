@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { PendingLink } from "@/components/PendingLink";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { formatShowTime } from "@/lib/format";
@@ -42,9 +41,7 @@ export function ShowsBookingPanel({
         <li className="booking-timeline-item">
           <span className="booking-timeline-index">03</span>
           <span className="booking-timeline-dot" aria-hidden />
-          <h3>
-            <Link href="/campus-entry">入校登记</Link>
-          </h3>
+          <h3>入校登记</h3>
         </li>
       </ol>
 

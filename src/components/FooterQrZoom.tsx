@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function FooterQrZoom({
   src,
@@ -21,13 +21,24 @@ export function FooterQrZoom({
   height?: number;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
 
   return (
     <>
       <button
         type="button"
         className="site-footer-qr-frame site-footer-qr-zoom"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => setOpen(true)}
         aria-label={`放大查看${title}二维码`}
       >
         <Image
@@ -35,17 +46,18 @@ export function FooterQrZoom({
           alt={alt}
           width={width}
           height={height}
-          sizes="120px"
-          quality={60}
+          sizes="108px"
+          quality={55}
           loading="lazy"
         />
       </button>
       <dialog
         ref={dialogRef}
         className="site-footer-qr-dialog"
+        onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === dialogRef.current) {
-            dialogRef.current.close();
+            setOpen(false);
           }
         }}
       >
@@ -55,7 +67,10 @@ export function FooterQrZoom({
             关闭
           </button>
         </form>
-        <img src={src} alt={alt} />
+        {open ? (
+          // eslint-disable-next-line @next/next/no-img-element -- 原图仅在放大时加载，便于扫码
+          <img src={src} alt={alt} />
+        ) : null}
         {linkHref && linkLabel ? (
           <p className="site-footer-qr-dialog-link">
             <a

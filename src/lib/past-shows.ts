@@ -18,11 +18,11 @@ export const UPCOMING_SHOW_NOTE = {
 export const PAST_SHOWS: PastShowBlock[] = [
   {
     id: "antuoshan",
-    title: "安托山演出",
+    title: "安托山公共文化中心精简版",
     status: "已完成",
     date: "2026.10.17",
     venue: "深圳安托山公共文化中心 · 向日葵厅",
-    summary: "《蝶》精简版首演，面向公众开放。",
+    summary: "",
     details: [
       "形式：精简版舞台演出",
       "语言：普通话",
@@ -31,15 +31,14 @@ export const PAST_SHOWS: PastShowBlock[] = [
   },
   {
     id: "cuhksz",
-    title: "港中深演出",
+    title: "香港中文大学（深圳）沉浸式版",
     status: "已完成",
     date: "2026.11.21 — 11.22",
     venue: "香港中文大学（深圳）时光胶囊黑匣子",
-    summary: "沉浸版展演两场：21 日面向公众，22 日面向港中大／港中深同学及教职工。",
+    summary: "",
     details: [
-      "形式：沉浸式展演 · 约 150 分钟（含中场休息）",
+      "形式：沉浸式展演",
       "语言：普通话",
-      "票务：公益免费入场，观演按金到场后退还；报名已结束。",
       "11.21：面向公众人士",
       "11.22：仅开放给香港中文大学及香港中文大学（深圳）的同学及教职工",
     ],

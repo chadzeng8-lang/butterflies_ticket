@@ -17,7 +17,13 @@ const questions = personalityData.questions;
 const labels = personalityData.LIKERT_LABELS;
 const roleData = personalityData.roleData as Record<string, PersonalityCharacter>;
 
-export function PersonalityQuiz({ isAuthenticated }: { isAuthenticated: boolean }) {
+export function PersonalityQuiz({
+  isAuthenticated,
+  onSaved,
+}: {
+  isAuthenticated: boolean;
+  onSaved?: (result: { resultKey: string; testedAt: string }) => void;
+}) {
   const router = useRouter();
   const [screen, setScreen] = useState<QuizState>("welcome");
   const [current, setCurrent] = useState(0);
@@ -76,9 +82,12 @@ export function PersonalityQuiz({ isAuthenticated }: { isAuthenticated: boolean 
       }
       setResultKey(state.result.resultKey);
       setScreen("result");
-      router.refresh();
+      onSaved?.({
+        resultKey: state.result.resultKey,
+        testedAt: state.result.testedAt,
+      });
     });
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, onSaved]);
 
   function submitAnswers(nextAnswers: Array<number | null>) {
     if (nextAnswers.some((answer) => answer === null)) {
@@ -105,7 +114,12 @@ export function PersonalityQuiz({ isAuthenticated }: { isAuthenticated: boolean 
       }
       setResultKey(state.result.resultKey);
       setScreen("result");
-      if (isAuthenticated) router.refresh();
+      if (isAuthenticated && state.result) {
+        onSaved?.({
+          resultKey: state.result.resultKey,
+          testedAt: state.result.testedAt,
+        });
+      }
     });
   }
 

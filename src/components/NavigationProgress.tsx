@@ -21,49 +21,88 @@ function NavigationClickBinderInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  // URL 变了还不够：RSC 内容可能仍在写入。等 DOM 安静后再熄进度条。
   useEffect(() => {
-    stopNavigationBusySoon(450);
+    if (!getNavigationBusy()) return;
+
+    let idleTimer: ReturnType<typeof setTimeout> | null = null;
+    let cancelled = false;
+
+    const finish = () => {
+      if (cancelled) return;
+      stopNavigationBusySoon(160);
+    };
+
+    const bumpIdle = () => {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(finish, 420);
+    };
+
+    const observer = new MutationObserver(bumpIdle);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    bumpIdle();
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      if (idleTimer) clearTimeout(idleTimer);
+    };
   }, [pathname, searchParams]);
 
   useEffect(() => {
-    const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented) return;
-      if (event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    function navKind(event: MouseEvent | PointerEvent): "hash" | "page" | null {
+      if (event.button !== 0) return null;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
 
       const target = event.target;
-      if (!(target instanceof Element)) return;
+      if (!(target instanceof Element)) return null;
       const anchor = target.closest("a");
-      if (!anchor) return;
+      if (!anchor) return null;
 
       const href = anchor.getAttribute("href");
-      if (!href || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-      if (anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      if (!href || href.startsWith("mailto:") || href.startsWith("tel:")) return null;
+      if (anchor.target === "_blank" || anchor.hasAttribute("download")) return null;
 
-      if (href.startsWith("#")) {
-        startNavigationBusy(600);
-        return;
-      }
+      if (href.startsWith("#")) return "hash";
 
       try {
         const url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin) return;
+        if (url.origin !== window.location.origin) return null;
         if (
           url.pathname === window.location.pathname &&
           url.search === window.location.search &&
           !url.hash
         ) {
-          return;
+          return null;
         }
       } catch {
-        return;
+        return null;
       }
+      return "page";
+    }
 
-      startNavigationBusy(1200);
+    // pointerdown 先亮；click 冒泡阶段再确认（不 capture，避免打断 Link）
+    const onPointerDown = (event: PointerEvent) => {
+      const kind = navKind(event);
+      if (kind === "page") startNavigationBusy();
+      else if (kind === "hash") startNavigationBusy(700);
+    };
+    const onClick = (event: MouseEvent) => {
+      const kind = navKind(event);
+      if (kind === "page") startNavigationBusy();
+      else if (kind === "hash") startNavigationBusy(700);
     };
 
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
 
   return null;

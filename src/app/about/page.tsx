@@ -11,6 +11,8 @@ import {
   ABOUT_SYNOPSIS,
 } from "@/lib/about-content";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "关于《蝶》",
   description:
@@ -27,7 +29,7 @@ export default function AboutPage() {
           width={1400}
           height={900}
           sizes="(max-width: 960px) 100vw, 960px"
-          priority
+          loading="lazy"
         />
       </div>
 

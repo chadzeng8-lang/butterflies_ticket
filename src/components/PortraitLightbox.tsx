@@ -42,11 +42,11 @@ export function PortraitLightboxButton({
         <Image
           src={portrait.thumb}
           alt=""
-          width={420}
-          height={560}
+          width={450}
+          height={600}
           sizes={sizes}
+          quality={70}
           loading="lazy"
-          unoptimized
         />
       </button>
 
@@ -68,7 +68,7 @@ export function PortraitLightboxButton({
         </form>
         {open ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={portrait.full} alt="" />
+          <img src={portrait.full} alt="" style={{ objectFit: "contain" }} />
         ) : null}
       </dialog>
     </>

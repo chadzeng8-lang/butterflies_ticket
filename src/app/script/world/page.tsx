@@ -4,6 +4,8 @@ import { ScriptSubnav } from "@/components/ScriptSubnav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WORLDVIEW_SECTIONS } from "@/lib/worldview-content";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "世界观",
   description: "学生版《蝶》世界观：蝶人与诅咒、秩序与共谋、爱是抗争",

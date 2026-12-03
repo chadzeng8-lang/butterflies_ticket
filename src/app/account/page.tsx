@@ -108,7 +108,10 @@ export default async function AccountPage({
                   管理账号
                 </Link>
                 <Link className="btn secondary" href="/admin/campus-booking">
-                  入校预约填写指南（旧）
+                  入校预约指南v1
+                </Link>
+                <Link className="btn secondary" href="/campus-entry">
+                  入校预约指南v2
                 </Link>
               </>
             )}

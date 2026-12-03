@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PersonalityResultActions } from "@/components/PersonalityResultActions";
 import type { PersonalityCharacter } from "@/lib/personality";
 
 export function PersonalityResultView({
@@ -42,9 +42,7 @@ export function PersonalityResultView({
           </ul>
         </section>
       </div>
-      <Link className="btn secondary" href="/personality">
-        再测一次
-      </Link>
+      <PersonalityResultActions role={character.role} />
     </article>
   );
 }

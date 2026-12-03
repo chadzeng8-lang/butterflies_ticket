@@ -67,10 +67,9 @@ export function StageGallery() {
                     alt={isActive ? photo.alt : ""}
                     fill
                     sizes="(max-width: 720px) 92vw, min(720px, 48vw)"
-                    quality={68}
-                    unoptimized={i === 0}
+                    quality={55}
                     className="gallery-photo-img"
-                    loading={isActive ? "lazy" : "eager"}
+                    loading="lazy"
                   />
                 ) : null}
               </figure>

@@ -1,0 +1,24 @@
+/* 繁体字体：仅在切到 hk 时由 LocaleProvider 注入，避免简体路径预下载 */
+@font-face {
+  font-family: "TicketTraditional";
+  src:
+    url("/fonts/noto-serif-tc-regular.woff2") format("woff2"),
+    url("/fonts/noto-serif-tc-regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: "TicketTraditional";
+  src:
+    url("/fonts/noto-serif-tc-bold.woff2") format("woff2"),
+    url("/fonts/noto-serif-tc-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF, U+20000-2FA1F;
+}

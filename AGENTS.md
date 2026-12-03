@@ -17,8 +17,10 @@
 - 已去掉全站「个人信息处理提示」弹窗（`PrivacyNotice`）；隐私文案见 `/privacy`（2026-11-26 更新）。
 - `/shows` 为演出资讯归档：安托山与港中深两场可折叠展示、均已完成；无地图；说明下一站预计 2027 年 3 月在港中大（香港）演出。往期订单仍可走票夹／账号。
 - `/about` 原作缘起与简史；`/script` 剧情 hub；`/script/world` 世界观；`/rehearsal` 排演日程 + 舞台剧照（多场活动／演出相册，封面 `cover.jpg`，详情 `thumbs/`+`full/`；源图在 `photo/`，站点资源在 `public/images/stage/`）。
-- 入校指南 `/campus-entry` **仅管理员**可访问（非管理员重定向账号页）；导航亦仅管理员可见。
-- 内容页：`/characters`（详情含长文小节，见 `character-details.ts`）、`/cast`、`/lyrics`（唱段全文摘自学生版剧本 `剧本 最终版.pdf`，见 `lyrics-data.ts`）；数据在 `src/lib/characters.ts`、`character-details.ts`、`production-cast.ts`、`lyrics-data.ts`、`past-shows.ts`、`about-content.ts`、`worldview-content.ts`、`rehearsal.ts`。
+- 入校指南 `/campus-entry` **仅管理员**可访问（非管理员重定向账号页）；账号页管理员按钮「入校预约指南v2」，不在顶栏导航。
+- 内容页：`/characters`（详情含长文小节，见 `character-details.ts`）、`/cast`、`/lyrics`（列表用 `lyrics-catalog.ts`，曲目正文按需 `import` `lyrics-songs/*`；完整源在 `lyrics-data.ts`，改后跑 `node scripts/split-lyrics.mjs`）；数据在 `src/lib/characters.ts`、`character-details.ts`、`production-cast.ts`、`past-shows.ts`、`about-content.ts`、`worldview-content.ts`、`rehearsal.ts`。
+- 原稿不放仓库根目录：剧本 PDF 在 `docs/source/script-final.pdf`；人物小传原稿（若保留）在 `docs/source/characters/`；线上正文仍以 `character-details.ts` 为准。
+- 繁体字体：`public/fonts-traditional.css` 仅在切到 hk 时由 `LocaleProvider` 注入；简体路径不 preload TC。OpenCC 同样仅在切繁后初始化。
 - 左上角品牌文字由 `src/lib/site.ts` 的 `SITE_NAME` 控制，不再读取 Netlify 自动生成的站点名。
 - 用户要求延续参考 Strand 的简洁视觉、减少大圆角；全站支持简繁切换。
 - 页脚「关注」：Instagram / 小红书 / 微信公众号二维码点击放大；有网页主页的平台在缩略图下与弹窗内显示链接（`FooterQrZoom`）。
@@ -30,7 +32,7 @@
 - 出票后对用户展示「购票编号」（每场从 1 起），不展示票码/二维码；入场核对编号与手机号。编号计算见 `get_order_purchase_numbers`（迁移 `20261106120000_order_purchase_numbers.sql`）。
 - 转账备注为**购票编号及手机号**（不是旧订单号）；订单联系手机默认取首位观众电话。购票编号在下单后即可按场次顺序计算，付款页会同时展示编号与手机。
 - 入校政策观众信息：每位观众姓名 / 电话；11.21 填证件号（内地身份证或香港回乡证），11.22 校内场改填学号（`id_doc_type = student_id`）。报名时填写，不参与付款确认；订单详情可编辑。表 `order_attendees`，迁移 `20261106160000_order_attendees.sql` + `20261119110000_attendee_student_id.sql`，RPC `save_order_attendees`。**生产库还需执行**后者，否则学号无法写入。
-- 入校指南（管理员）：`/campus-entry`；旧版微信预约填写：`/admin/campus-booking`。
+- 入校预约指南v2（管理员）：`/campus-entry`；入校预约指南v1：`/admin/campus-booking`（均在账号页入口）。
 - 干事操作见 `OPS.md`；本地开发与迁移概览见 `README.md`。
 - 管理员下单可超过每人/每单 5 张（仍受余票与单笔上限 100）：前端与 `createOrderAction` 已上线；**生产库还需执行**迁移 `20261109110000_admin_bypass_ticket_limit.sql`，否则 RPC 仍会拦管理员。
 - 注册免邮箱验证（管理员一键）：管理员在 `/account`（本地与生产均可）切换；状态存 Supabase `app_settings.signup_skip_email_confirm`（迁移 `20261110010000_app_settings_signup_skip.sql`）。开启后用 `SUPABASE_SERVICE_ROLE_KEY` 走 `auth.admin.createUser`（`email_confirm: true`）；关掉即恢复完整邮箱验证路径。生产要真正免验证须临时在 Netlify 配置 service_role，用完建议删除；勿改生产 Auth「Confirm email」。

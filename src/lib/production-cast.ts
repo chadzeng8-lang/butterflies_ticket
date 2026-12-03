@@ -74,13 +74,19 @@ export const BUTTERFLY_PORTRAITS: ButterflyPortrait[] = [
     photoFull: "/images/characters/full/juewang.jpg",
   },
   {
-    role: "劳碌",
-    name: "李春天",
-    photo: "/images/characters/thumbs/laolu.jpg",
-    photoFull: "/images/characters/full/laolu.jpg",
+    role: "大笨",
+    name: "丁想",
+    photo: "/images/characters/thumbs/ding-xiang.jpg",
+    photoFull: "/images/characters/full/ding-xiang.jpg",
   },
   {
-    role: "小灰",
+    role: "劳碌",
+    name: "李春天",
+    photo: "/images/characters/thumbs/laolu-v2.jpg",
+    photoFull: "/images/characters/full/laolu-v2.jpg",
+  },
+  {
+    role: "小灰/胆小",
     name: "刘睿元",
     photo: "/images/characters/thumbs/xiao-hui.jpg",
     photoFull: "/images/characters/full/xiao-hui.jpg",
@@ -92,13 +98,19 @@ export const BUTTERFLY_PORTRAITS: ButterflyPortrait[] = [
     photoFull: "/images/characters/full/shibai.jpg",
   },
   {
+    role: "木讷",
+    name: "伍舒琪",
+    photo: "/images/characters/thumbs/wu-shuqi.jpg",
+    photoFull: "/images/characters/full/wu-shuqi.jpg",
+  },
+  {
     role: "粗俗",
     name: "徐喆",
     photo: "/images/characters/thumbs/cusu.jpg",
     photoFull: "/images/characters/full/cusu.jpg",
   },
   {
-    role: "大笨",
+    role: "大笨/寂寞",
     name: "杨佳宜",
     photo: "/images/characters/thumbs/da-ben.jpg",
     photoFull: "/images/characters/full/da-ben.jpg",
@@ -111,13 +123,9 @@ export const BUTTERFLY_PORTRAITS: ButterflyPortrait[] = [
   },
 ];
 
-/** 尚无定妆照的蝶人名单（持续更新） */
-export const BUTTERFLY_ENSEMBLE: string[] = [
-  "丁想",
-  "李佳仪",
-  "李晓金",
-  "刘奕辰",
-  "伍舒琪",
+/** 尚无定妆照的蝶人（含角色） */
+export const BUTTERFLY_ENSEMBLE: { role: string; name: string }[] = [
+  { role: "小灰", name: "李晓晶" },
 ];
 
 /** @deprecated 兼容旧引用 */
@@ -125,7 +133,9 @@ export const ENSEMBLE_CAST: CastCredit[] = [
   ...BUTTERFLY_PORTRAITS.map(
     (item) => [item.role, item.name] as CastCredit,
   ),
-  ...BUTTERFLY_ENSEMBLE.map((name) => ["蝶人", name] as CastCredit),
+  ...BUTTERFLY_ENSEMBLE.map(
+    (item) => [item.role, item.name] as CastCredit,
+  ),
 ];
 
 export const HOME_CAST: CastCredit[] = [
@@ -135,15 +145,15 @@ export const HOME_CAST: CastCredit[] = [
 
 export const HOME_CREW: CastCredit[] = [
   ["导演", "曾城"],
+  ["制作助理", "蒋毅捷"],
   ["助理导演", "郭宣辰、邓清扬、蒋思遥"],
-  ["舞台监督", "柏雨辰、刘睿元"],
+  ["舞台监督", "柏雨辰"],
   ["舞蹈指导", "陈念秋"],
-  ["声乐指导", "程佳玥、王之行"],
-  ["舞美道具", "曾城、曾懿欣、柏雨辰"],
-  ["舞美妆造", "王楷源、程泽宜、张佳彤、徐喆"],
+  ["声乐指导", "程佳玥、王之行、毛昇"],
+  ["舞美道具", "曾城、曾懿欣、柏雨辰、贺芸洁、孟言聿"],
+  ["舞美妆造", "王楷源、程泽宜、张佳彤、徐喆、刘诗晨"],
   ["灯光", "王嘉琪、曾城、施涵中"],
-  ["音乐制作", "刘睿元、王之行"],
-  ["音效执行", "陈念秋、王之行、程泽宜"],
-  ["摄影", "张佳彤、王一伊、胡可萱、彭琪淇"],
-  ["字幕执行", "曾奕馨、邱心语"],
+  ["音效执行", "刘睿元、陈念秋、王之行、程泽宜"],
+  ["字幕执行", "曾奕馨、邱心语、程泽宜"],
+  ["摄影", "张佳彤、王一伊、胡可萱、彭琪淇、姜旭鹏、顾宁桐、王若思、朱晗"],
 ];

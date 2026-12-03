@@ -87,6 +87,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ttf|otf|woff2?)$).*)",
+    // 静态资源（含 fonts-traditional.css）不走 Auth 刷新，避免切繁体时样式请求被拖慢
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|ttf|otf|woff2?)$).*)",
   ],
 };

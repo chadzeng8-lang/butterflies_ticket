@@ -17,7 +17,7 @@ export default function HomePage() {
             width={768}
             height={1093}
             sizes="(max-width: 720px) 92vw, 360px"
-            quality={72}
+            quality={58}
             priority
           />
         </div>
@@ -32,7 +32,7 @@ export default function HomePage() {
           <div className="event-facts">
             <div>
               <span>往期演出</span>
-              <strong>安托山 · 港中深（均已完成）</strong>
+              <strong>安托山精简版 · 港中深沉浸式版（均已完成）</strong>
             </div>
             <div>
               <span>下一站</span>
@@ -59,8 +59,8 @@ export default function HomePage() {
             width={768}
             height={768}
             sizes="190px"
-            unoptimized
-            loading="eager"
+            quality={70}
+            loading="lazy"
           />
         </div>
         <div className="about-copy">
@@ -91,21 +91,13 @@ export default function HomePage() {
             <span>剧情</span>
             <strong>世界观 · 人物 · 歌词</strong>
           </Link>
-          <Link className="explore-card" href="/characters">
-            <span>人物小传</span>
-            <strong>角色设定与内心冲突</strong>
-          </Link>
           <Link className="explore-card" href="/rehearsal">
-            <span>排演日程</span>
-            <strong>时间线与舞台剧照</strong>
+            <span>日程</span>
+            <strong>排演时间线</strong>
           </Link>
           <Link className="explore-card" href="/cast">
-            <span>演出卡司</span>
-            <strong>主演、群像与制作团队</strong>
-          </Link>
-          <Link className="explore-card" href="/lyrics">
-            <span>歌词</span>
-            <strong>剧本唱段全文</strong>
+            <span>卡司</span>
+            <strong>演员及制作团队</strong>
           </Link>
           <Link className="explore-card" href="/personality">
             <span>人格测试</span>
@@ -113,7 +105,7 @@ export default function HomePage() {
           </Link>
           <Link className="explore-card" href="/shows">
             <span>演出</span>
-            <strong>往期场次与下一站</strong>
+            <strong>场次资讯与舞台剧照</strong>
           </Link>
         </div>
       </section>
@@ -121,7 +113,7 @@ export default function HomePage() {
       <section className="closing-cta">
         <p className="eyebrow">CU Musical · 下一站</p>
         <h2>
-          <span className="closing-intro">安托山与港中深场次已落下帷幕。</span>
+          <span className="closing-intro">安托山精简版与港中深沉浸式版已落下帷幕。</span>
           <span className="closing-line">预计 2027 年 3 月，香港中文大学见。</span>
         </h2>
         <Link className="btn" href="/shows">

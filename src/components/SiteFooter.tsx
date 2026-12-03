@@ -16,9 +16,9 @@ export function SiteFooter() {
           <span className="footer-note-links">
             <Link href="/about">关于《蝶》</Link>
             <Link href="/script">剧情</Link>
-            <Link href="/rehearsal">排演日程</Link>
+            <Link href="/rehearsal">日程</Link>
             <Link href="/shows">演出</Link>
-            <Link href="/cast">演出卡司</Link>
+            <Link href="/cast">卡司</Link>
             <Link href="/privacy">个人信息收集声明</Link>
           </span>
         </div>
@@ -84,9 +84,21 @@ export function SiteFooter() {
             <h2 id="footer-collab" className="eyebrow">
               合作
             </h2>
-            <a className="site-footer-email" href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
-            </a>
+            <div className="site-footer-collab">
+              <figure className="site-footer-qr site-footer-collab-qr">
+                <FooterQrZoom
+                  src="/images/wechat-director.jpg"
+                  alt="导演微信二维码"
+                  title="导演微信"
+                  width={720}
+                  height={1280}
+                />
+                <figcaption>导演微信</figcaption>
+              </figure>
+              <a className="site-footer-email" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+            </div>
           </section>
         </div>
       </div>

@@ -8,20 +8,22 @@ import {
   LEAD_VOICES,
 } from "@/lib/production-cast";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
-  title: "演出卡司",
+  title: "卡司",
   description: "学生版《蝶》主演、群像与制作团队",
 };
 
 export default function CastPage() {
   return (
-    <main className="shell">
+    <main className="shell cast-page">
       <SiteHeader />
 
       <section className="hero">
         <p className="eyebrow">Cast & Company</p>
-        <h1>演出卡司</h1>
-        <p>本轮学生版《蝶》主演、蝶人角色与幕后团队。名单不断更新中。</p>
+        <h1>卡司</h1>
+        <p>本轮学生版《蝶》主演、蝶人歌队与幕后团队。名单不断更新中。</p>
       </section>
 
       <section className="credits-section" id="leads" aria-labelledby="leads-title">
@@ -36,7 +38,7 @@ export default function CastPage() {
             <article className="cast-voice-card" key={lead.role}>
               <PortraitLightboxButton
                 className="cast-voice-photo"
-                sizes="(max-width: 720px) 44vw, 220px"
+                sizes="(max-width: 720px) 40vw, 160px"
                 portrait={{
                   thumb: lead.photo,
                   full: lead.photoFull,
@@ -46,7 +48,6 @@ export default function CastPage() {
               <div className="cast-voice-copy">
                 <p className="cast-role">{lead.role}</p>
                 <h3 className="cast-name">{lead.name}</h3>
-                <p className="cast-voice">{lead.voice}</p>
               </div>
             </article>
           ))}
@@ -56,9 +57,7 @@ export default function CastPage() {
       <section className="credits-section" id="ensemble" aria-labelledby="ensemble-title">
         <div className="section-head">
           <div>
-            <p className="eyebrow">Ensemble</p>
-            <h2 id="ensemble-title">蝶人角色</h2>
-            <p>对照定妆照 · 点击可看高清 · 不断更新中</p>
+            <h2 id="ensemble-title">蝶人歌队</h2>
           </div>
         </div>
         <div className="cast-voice-grid">
@@ -66,7 +65,7 @@ export default function CastPage() {
             <article className="cast-voice-card" key={`${item.role}-${item.name}`}>
               <PortraitLightboxButton
                 className="cast-voice-photo"
-                sizes="(max-width: 720px) 44vw, 220px"
+                sizes="(max-width: 720px) 40vw, 160px"
                 portrait={{
                   thumb: item.photo,
                   full: item.photoFull,
@@ -82,8 +81,10 @@ export default function CastPage() {
         </div>
         {BUTTERFLY_ENSEMBLE.length > 0 ? (
           <ul className="butterfly-ensemble-list">
-            {BUTTERFLY_ENSEMBLE.map((name) => (
-              <li key={name}>{name}</li>
+            {BUTTERFLY_ENSEMBLE.map((item) => (
+              <li key={item.name}>
+                {item.role} · {item.name}
+              </li>
             ))}
           </ul>
         ) : null}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "剧情",
   description: "学生版《蝶》世界观、人物小传与歌词入口",

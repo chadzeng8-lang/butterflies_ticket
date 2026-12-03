@@ -2,6 +2,8 @@ export type RehearsalEvent = {
   date: string;
   title: string;
   description: string;
+  /** 对应舞台剧照相册 id（有则时间线右侧显示「查看剧照」） */
+  albumId?: string;
 };
 
 /** 排演时间线以原首页时间线为准。 */
@@ -23,13 +25,15 @@ export const REHEARSAL_TIMELINE: RehearsalEvent[] = [
   },
   {
     date: "2026.07.12",
-    title: "受邀参加2026深港澳青年文化交流周收官活动",
-    description: "参与《湾区长歌·时光织梦》大湾区高校音乐剧展演",
+    title: "《湾区长歌·时光织梦》大湾区高校音乐剧展演",
+    description: "演出《蝶》选段及《千分之一》《飞鸟和鱼》",
+    albumId: "bay-area",
   },
   {
     date: "2026.08.03",
-    title: "受邀参加香港中文大学2026暑期学校荧星晚会",
-    description: "表演音乐剧《6个说谎的大学生》歌曲选段《千分之一》。",
+    title: "香港中文大学2026暑期学校荧星晚会",
+    description: "表演音乐剧《6个说谎的大学生》歌曲选段《千分之一》",
+    albumId: "yingxing",
   },
   {
     date: "2026.09.06",
@@ -43,14 +47,16 @@ export const REHEARSAL_TIMELINE: RehearsalEvent[] = [
   },
   {
     date: "2026.09.23",
-    title: "参加2026香港中文大学（深圳）中秋晚会",
+    title: "香港中文大学（深圳）中秋晚会",
     description:
-      "和港中深 Encore 音乐剧社演唱改编版《We don't talk about Final(Bruno)》，选自《魔法满屋》。",
+      "和港中深 Encore 音乐剧社演唱改编版《We don't talk about Final(Bruno)》，选自《魔法满屋》",
+    albumId: "cuhksz-midautumn",
   },
   {
     date: "2026.09.23",
-    title: "参加香港中文大学2026 Mnight中秋晚会",
-    description: "演唱《知己》，选自《风声》。",
+    title: "香港中文大学2026 Mnight中秋晚会",
+    description: "演唱《知己》，选自《风声》",
+    albumId: "cuhk-mnight",
   },
   {
     date: "2026.09–2026.10",
@@ -61,10 +67,12 @@ export const REHEARSAL_TIMELINE: RehearsalEvent[] = [
     date: "2026.10.17",
     title: "《蝶》精简版 首演",
     description: "深圳安托山公共文化中心向日葵厅。",
+    albumId: "antuoshan",
   },
   {
     date: "2026.11.21–22",
     title: "《蝶》沉浸式版 演出",
     description: "香港中文大学（深圳）时光胶囊黑匣子。",
+    albumId: "cuhksz",
   },
 ];

@@ -9,9 +9,20 @@ type Photo = {
   alt: string;
 };
 
+const INITIAL = 12;
+const BATCH = 12;
+
 export function StagePhotoMasonry({ photos }: { photos: Photo[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Photo | null>(null);
+  const [visibleCount, setVisibleCount] = useState(() =>
+    Math.min(INITIAL, photos.length),
+  );
+
+  useEffect(() => {
+    setVisibleCount(Math.min(INITIAL, photos.length));
+  }, [photos]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -23,10 +34,29 @@ export function StagePhotoMasonry({ photos }: { photos: Photo[] }) {
     }
   }, [active]);
 
+  useEffect(() => {
+    if (visibleCount >= photos.length) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setVisibleCount((current) => Math.min(current + BATCH, photos.length));
+      },
+      { rootMargin: "240px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [photos.length, visibleCount]);
+
+  const visible = photos.slice(0, visibleCount);
+  const hasMore = visibleCount < photos.length;
+
   return (
     <>
       <div className="stage-photo-masonry">
-        {photos.map((photo) => (
+        {visible.map((photo) => (
           <button
             key={photo.src}
             type="button"
@@ -40,12 +70,26 @@ export function StagePhotoMasonry({ photos }: { photos: Photo[] }) {
               width={480}
               height={640}
               sizes="(max-width: 720px) 46vw, 220px"
+              quality={52}
               loading="lazy"
-              unoptimized
             />
           </button>
         ))}
       </div>
+
+      {hasMore ? (
+        <div className="stage-photo-more" ref={sentinelRef}>
+          <button
+            type="button"
+            className="btn secondary"
+            onClick={() =>
+              setVisibleCount((current) => Math.min(current + BATCH, photos.length))
+            }
+          >
+            加载更多剧照
+          </button>
+        </div>
+      ) : null}
 
       <dialog
         ref={dialogRef}
@@ -64,7 +108,7 @@ export function StagePhotoMasonry({ photos }: { photos: Photo[] }) {
           </button>
         </form>
         {active ? (
-          // eslint-disable-next-line @next/next/no-img-element
+          // eslint-disable-next-line @next/next/no-img-element -- 高清仅在点开后加载
           <img src={active.fullSrc} alt="" />
         ) : null}
       </dialog>

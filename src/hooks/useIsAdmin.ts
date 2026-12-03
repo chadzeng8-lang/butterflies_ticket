@@ -11,12 +11,24 @@ function hasSupabaseAuthCookie() {
   });
 }
 
+/** 访客无 Auth cookie 时不创建 Supabase 客户端、不发请求。 */
 export function useIsAdmin() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
+    if (!hasSupabaseAuthCookie()) {
+      setIsAdmin(false);
+      return;
+    }
+
     let cancelled = false;
-    const supabase = createSupabaseBrowserClient();
+    let supabase: ReturnType<typeof createSupabaseBrowserClient>;
+    try {
+      supabase = createSupabaseBrowserClient();
+    } catch {
+      setIsAdmin(false);
+      return;
+    }
 
     const refresh = async () => {
       if (!hasSupabaseAuthCookie()) {

@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ScriptSubnav } from "@/components/ScriptSubnav";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SONGS } from "@/lib/lyrics-data";
+import { SONG_INDEX, type SongIndex } from "@/lib/lyrics-catalog";
+import { formatArtists } from "@/lib/lyrics-format";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "歌词",
@@ -10,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function LyricsPage() {
-  const act1 = SONGS.filter((s) => s.act === "第一幕");
-  const act2 = SONGS.filter((s) => s.act === "第二幕");
+  const act1 = SONG_INDEX.filter((s) => s.act === "第一幕");
+  const act2 = SONG_INDEX.filter((s) => s.act === "第二幕");
 
   return (
     <main className="shell">
@@ -22,9 +25,7 @@ export default function LyricsPage() {
           <Link href="/script">剧情</Link> · Score
         </p>
         <h1>歌词</h1>
-        <p>
-          以下为音乐剧《蝶》学生版演出剧本唱段，按幕次排列。作词：关山 · 作曲：三宝。
-        </p>
+        <p>作词：关山 · 作曲：三宝。</p>
         <ScriptSubnav />
       </section>
 
@@ -39,7 +40,7 @@ function SongAct({
   songs,
 }: {
   title: string;
-  songs: typeof SONGS;
+  songs: SongIndex[];
 }) {
   return (
     <section className="lyrics-act">
@@ -52,7 +53,7 @@ function SongAct({
                 {song.act === "第一幕" ? "I" : "II"}-{song.num}
               </span>
               <span className="lyrics-title">{song.title}</span>
-              <span className="lyrics-meta">{song.artists}</span>
+              <span className="lyrics-meta">{formatArtists(song.artists)}</span>
             </Link>
           </li>
         ))}

@@ -11,7 +11,7 @@ import { createSupabaseServerClient, getSupabaseUser } from "@/lib/supabase/serv
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "入校预约填写指南（旧）",
+  title: "入校预约指南v1",
   description: "访客入校预约填写信息与微信小程序步骤（管理员内部参考）",
 };
 
@@ -34,7 +34,7 @@ export default async function AdminCampusBookingPage() {
 
       <section className="hero">
         <p className="eyebrow">Admin · Internal</p>
-        <h1>入校预约填写指南（旧）</h1>
+        <h1>入校预约指南v1</h1>
         <p>
           旧版微信小程序访客预约填写说明，仅供干事内部参考。观众入口已改为「入校扫二维码登记」。
         </p>

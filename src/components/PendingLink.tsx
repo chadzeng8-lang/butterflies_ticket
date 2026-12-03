@@ -32,7 +32,8 @@ export function PendingLink({
         if (event.button !== 0) return;
         event.preventDefault();
         setPending(true);
-        startNavigationBusy(1200);
+        // 推迟 busy emit，避免同一次 click 里同步重渲染打断 router.push
+        queueMicrotask(() => startNavigationBusy());
         startTransition(() => {
           router.push(href);
         });

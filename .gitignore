@@ -11,3 +11,9 @@ data/uploads/*
 .env.local
 *.log
 .DS_Store
+scripts/.font-chars-*.txt
+
+photo/
+scripts/__pycache__/
+scripts/models/
+

@@ -1,13 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-/** 群码过期替换图片后改此版本，避免浏览器 / Next 图片缓存仍显示旧码 */
-const WECHAT_GROUP_QR_SRC = "/images/wechat-audience-group.jpg?v=20261119";
+/** 群码过期替换图片后改此版本，避免浏览器缓存仍显示旧码 */
+const WECHAT_GROUP_QR_PATH = "/images/wechat-audience-group.jpg";
+const WECHAT_GROUP_QR_FULL = `${WECHAT_GROUP_QR_PATH}?v=20261119`;
 
 export function OrderWechatGroup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
 
   return (
     <article className="panel">
@@ -19,27 +31,28 @@ export function OrderWechatGroup() {
         <button
           type="button"
           className="order-wechat-group-zoom"
-          onClick={() => dialogRef.current?.showModal()}
+          onClick={() => setOpen(true)}
           aria-label="放大查看微信观演群二维码"
         >
           <Image
-            src={WECHAT_GROUP_QR_SRC}
+            src={WECHAT_GROUP_QR_PATH}
             alt="微信群「港中深观剧群」邀请二维码"
             width={720}
             height={1280}
             className="order-wechat-group-image"
             sizes="(max-width: 720px) 90vw, 320px"
-            priority
-            unoptimized
+            quality={55}
+            loading="lazy"
           />
         </button>
       </figure>
       <dialog
         ref={dialogRef}
         className="site-footer-qr-dialog order-wechat-group-dialog"
+        onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === dialogRef.current) {
-            dialogRef.current.close();
+            setOpen(false);
           }
         }}
       >
@@ -49,10 +62,13 @@ export function OrderWechatGroup() {
             关闭
           </button>
         </form>
-        <img
-          src={WECHAT_GROUP_QR_SRC}
-          alt="微信群「港中深观剧群」邀请二维码"
-        />
+        {open ? (
+          // eslint-disable-next-line @next/next/no-img-element -- 原图仅在放大时加载，便于扫码
+          <img
+            src={WECHAT_GROUP_QR_FULL}
+            alt="微信群「港中深观剧群」邀请二维码"
+          />
+        ) : null}
       </dialog>
     </article>
   );

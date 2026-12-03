@@ -11,6 +11,8 @@ import {
 
 type Props = { params: Promise<{ album: string }> };
 
+export const revalidate = 300;
+
 export function generateStaticParams() {
   return STAGE_ALBUMS.map((a) => ({ album: a.id }));
 }
@@ -38,7 +40,7 @@ export default async function StageAlbumPage({ params }: Props) {
 
       <section className="hero">
         <p className="eyebrow">
-          <Link href="/rehearsal">排演日程</Link> · 舞台剧照
+          <Link href="/shows">演出</Link> · 舞台剧照
         </p>
         <h1>{album.title}</h1>
         <p>
@@ -49,7 +51,7 @@ export default async function StageAlbumPage({ params }: Props) {
       <StagePhotoMasonry photos={photos} />
 
       <p className="muted" style={{ marginTop: "1.5rem" }}>
-        <Link href="/rehearsal#stage">← 返回舞台剧照</Link>
+        <Link href="/shows#stage">← 返回舞台剧照</Link>
       </p>
     </main>
   );

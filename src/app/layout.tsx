@@ -19,6 +19,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN" data-locale="cn">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/simplified.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <NavigationBusyBinder />
         <LocaleProvider>
