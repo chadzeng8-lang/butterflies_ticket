@@ -3878,6 +3878,26 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   max-width: 42rem;
 }
 
+.cast-ensemble-list > div {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .cast-voice-grid {
+    justify-content: center;
+  }
+
+  .cast-voice-copy {
+    text-align: center;
+  }
+
+  .cast-ensemble-list > div {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+}
+
 .lyrics-act {
   margin-bottom: 2rem;
 }
@@ -3897,9 +3917,24 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   border-top: 1px solid var(--line);
 }
 
+.lyrics-list-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  border-top: none;
+}
+
+.lyrics-list-columns li {
+  border-top: 1px solid var(--line);
+}
+
+.lyrics-list-columns li + li {
+  border-top: 1px solid var(--line);
+}
+
 .lyrics-list a {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-columns: 3.75rem minmax(0, 1fr);
   gap: 0.15rem 0.85rem;
   padding: 0.85rem 0.15rem;
   text-decoration: none;
@@ -3915,6 +3950,15 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
   align-self: center;
   color: var(--muted);
   font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 720px) {
+  .lyrics-list-columns {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
 }
 
 .lyrics-title {
@@ -4128,8 +4172,8 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
 
 .about-origin-grid {
   display: grid;
-  gap: 1.5rem 2rem;
-  grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.7fr);
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
   align-items: start;
 }
 
@@ -4305,7 +4349,7 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
 }
 
 .about-page .about-origin-grid {
-  grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 0.55fr);
+  grid-template-columns: 1fr;
 }
 
 .about-page-hero {
@@ -4570,13 +4614,6 @@ html:not([data-locale="hk"]) .home-shell :is(h1, h2) {
 @media (max-width: 720px) {
   .about-origin-grid {
     grid-template-columns: 1fr;
-  }
-
-  .meta-list {
-    border-top: none;
-    padding-top: 0;
-    border-left: 1px solid var(--line);
-    padding-left: 1rem;
   }
 }
 

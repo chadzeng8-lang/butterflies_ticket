@@ -86,6 +86,12 @@ export const BUTTERFLY_PORTRAITS: ButterflyPortrait[] = [
     photoFull: "/images/characters/full/laolu-v2.jpg",
   },
   {
+    role: "小灰",
+    name: "李晓晶",
+    photo: "/images/characters/thumbs/li-xiaojing.jpg",
+    photoFull: "/images/characters/full/li-xiaojing.jpg",
+  },
+  {
     role: "小灰/胆小",
     name: "刘睿元",
     photo: "/images/characters/thumbs/xiao-hui.jpg",
@@ -124,9 +130,7 @@ export const BUTTERFLY_PORTRAITS: ButterflyPortrait[] = [
 ];
 
 /** 尚无定妆照的蝶人（含角色） */
-export const BUTTERFLY_ENSEMBLE: { role: string; name: string }[] = [
-  { role: "小灰", name: "李晓晶" },
-];
+export const BUTTERFLY_ENSEMBLE: { role: string; name: string }[] = [];
 
 /** @deprecated 兼容旧引用 */
 export const ENSEMBLE_CAST: CastCredit[] = [

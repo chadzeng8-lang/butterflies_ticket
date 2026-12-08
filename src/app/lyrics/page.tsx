@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ScriptSubnav } from "@/components/ScriptSubnav";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SONG_INDEX, type SongIndex } from "@/lib/lyrics-catalog";
-import { formatArtists } from "@/lib/lyrics-format";
+import { SONG_INDEX } from "@/lib/lyrics-catalog";
+import { formatMusicNum } from "@/lib/lyrics-format";
 
 export const revalidate = 300;
 
@@ -13,9 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function LyricsPage() {
-  const act1 = SONG_INDEX.filter((s) => s.act === "第一幕");
-  const act2 = SONG_INDEX.filter((s) => s.act === "第二幕");
-
   return (
     <main className="shell">
       <SiteHeader />
@@ -29,35 +26,18 @@ export default function LyricsPage() {
         <ScriptSubnav />
       </section>
 
-      <SongAct title="第一幕" songs={act1} />
-      <SongAct title="第二幕" songs={act2} />
+      <section className="lyrics-act" aria-label="曲目列表">
+        <ol className="lyrics-list lyrics-list-columns">
+          {SONG_INDEX.map((song, index) => (
+            <li key={song.slug}>
+              <Link href={`/lyrics/${encodeURIComponent(song.slug)}`}>
+                <span className="lyrics-num">{formatMusicNum(index)}</span>
+                <span className="lyrics-title">{song.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
     </main>
-  );
-}
-
-function SongAct({
-  title,
-  songs,
-}: {
-  title: string;
-  songs: SongIndex[];
-}) {
-  return (
-    <section className="lyrics-act">
-      <h2>{title}</h2>
-      <ol className="lyrics-list">
-        {songs.map((song) => (
-          <li key={song.slug}>
-            <Link href={`/lyrics/${encodeURIComponent(song.slug)}`}>
-              <span className="lyrics-num">
-                {song.act === "第一幕" ? "I" : "II"}-{song.num}
-              </span>
-              <span className="lyrics-title">{song.title}</span>
-              <span className="lyrics-meta">{formatArtists(song.artists)}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </section>
   );
 }

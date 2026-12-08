@@ -33,6 +33,7 @@ JOBS = [
     ("丁想.jpg", "ding-xiang", "rightmost"),
     ("伍舒琪.jpg", "wu-shuqi", "leftmost"),
     ("刘睿元.jpg", "xiao-hui", "largest"),
+    ("李晓晶.jpg", "li-xiaojing", "rightmost"),
 ]
 
 FULL_W, FULL_H = 900, 1200
@@ -54,6 +55,7 @@ OVERRIDES: dict[str, dict[str, float]] = {
     "wu-shuqi": {"face_frac": 0.32, "face_y": 0.42},
     "xiao-hui": {"face_frac": 0.30, "face_y": 0.42},
     "laolu": {"face_frac": 0.34, "face_y": 0.36},
+    "li-xiaojing": {"face_frac": 0.34, "face_y": 0.40, "x_bias": 0.05},
 }
 MODEL = ROOT / "scripts" / "models" / "face_detection_yunet_2023mar.onnx"
 

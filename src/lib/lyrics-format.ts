@@ -164,6 +164,11 @@ export function formatLyricLine(line: string): LyricRow {
   return { speaker: column.speaker, text: column.text };
 }
 
+/** 曲目总序编号：M-01 … M-16 */
+export function formatMusicNum(index: number): string {
+  return `M-${String(index + 1).padStart(2, "0")}`;
+}
+
 /** 曲目演唱者列表：歌队角色名改为蝶人们并去重。 */
 export function formatArtists(artists: string): string {
   return artists

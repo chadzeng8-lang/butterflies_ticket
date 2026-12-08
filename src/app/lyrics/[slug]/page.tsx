@@ -10,7 +10,7 @@ import {
   getSongIndex,
   loadSong,
 } from "@/lib/lyrics-catalog";
-import { formatArtists, formatLyricLines } from "@/lib/lyrics-format";
+import { formatLyricLines, formatMusicNum } from "@/lib/lyrics-format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,6 +37,7 @@ export default async function SongPage({ params }: Props) {
 
   const { prev, next } = getAdjacentSongs(song.slug);
   const rows = formatLyricLines(song.lines);
+  const musicIndex = SONG_INDEX.findIndex((s) => s.slug === song.slug);
 
   return (
     <main className="shell shell-narrow">
@@ -44,10 +45,10 @@ export default async function SongPage({ params }: Props) {
 
       <section className="hero">
         <p className="eyebrow">
-          <Link href="/lyrics">歌词</Link> · {song.act} · 第 {song.num} 首
+          <Link href="/lyrics">歌词</Link>
+          {musicIndex >= 0 ? ` · ${formatMusicNum(musicIndex)}` : null}
         </p>
         <h1>{song.title}</h1>
-        <p>{formatArtists(song.artists)}</p>
         <ScriptSubnav />
       </section>
 

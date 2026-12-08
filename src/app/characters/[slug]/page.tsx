@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ScriptSubnav } from "@/components/ScriptSubnav";
@@ -48,37 +47,6 @@ export default async function CharacterDetailPage({ params }: Props) {
         <h1>{character.name}</h1>
         <ScriptSubnav />
       </section>
-
-      <article className="character-profile-card" aria-label={`${character.name}人物卡片`}>
-        <div className="character-profile-photo">
-          <Image
-            src={character.photo}
-            alt={character.name}
-            width={420}
-            height={560}
-            sizes="(max-width: 720px) 70vw, 280px"
-            quality={72}
-            loading="lazy"
-          />
-        </div>
-        <p className="eyebrow">Character</p>
-        <h2 className="character-profile-name">{character.name}</h2>
-        <p className="character-profile-identity">{character.identity}</p>
-        <dl className="character-profile-fields">
-          <div>
-            <dt>性格</dt>
-            <dd>{character.personality}</dd>
-          </div>
-          <div>
-            <dt>冲突</dt>
-            <dd>{character.conflict}</dd>
-          </div>
-          <div>
-            <dt>剧情</dt>
-            <dd>{character.plot}</dd>
-          </div>
-        </dl>
-      </article>
 
       <article className="panel privacy-copy character-detail">
         {details ? (
